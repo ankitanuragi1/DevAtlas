@@ -28,6 +28,11 @@ export const technologyCategories = [
         slug: "react",
         description: "Build component-based user interfaces.",
       },
+      {
+        name: "Next.js",
+        slug: "nextjs",
+        description: "Build fullstack React applications.",
+      },
     ],
   },
 
@@ -62,6 +67,11 @@ export const technologyCategories = [
         slug: "mysql",
         description: "Relational SQL database.",
       },
+      {
+        name: "PostgreSQL",
+        slug: "postgresql",
+        description: "Powerful open-source relational database.",
+      },
     ],
   },
 
@@ -80,7 +90,7 @@ export const technologyCategories = [
         description: "Simple and versatile programming language.",
       },
       {
-        name: "java",
+        name: "Java",
         slug: "java",
         description: "Object-oriented programming language.",
       },

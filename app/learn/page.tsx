@@ -4,7 +4,7 @@ import Footer from "@/components/footer/Footer";
 
 import CategorySection from "@/components/learn/CategorySection";
 import SearchTopics from "@/components/learn/SearchTopics";
-import RecentlyViewed from "@/components/learn/RecentlyViewed";
+// import RecentlyViewed from "@/components/learn/RecentlyViewed";
 
 import { technologyCategories } from "@/data/technologies";
 
@@ -17,12 +17,7 @@ import {
 } from "lucide-react";
 
 export default function LearnPage() {
-  /* =========================================================
-     TECHNOLOGY COUNT
-     ---------------------------------------------------------
-     Calculates the total number of technologies available
-     across all categories.
-     ========================================================= */
+  /* TECHNOLOGY COUNT */
 
   const technologyCount = technologyCategories.reduce(
     (total, category) => total + category.technologies.length,
@@ -31,30 +26,16 @@ export default function LearnPage() {
 
   return (
     <>
-      {/* =====================================================
-          TOP NAVBAR
-          ===================================================== */}
+      {/* TOP NAVBAR */}
       <Navbar />
 
       <main className="min-h-screen overflow-hidden bg-background">
 
-        {/* ===================================================
-            HERO SECTION
-            ---------------------------------------------------
-            Compact version:
-            - Less vertical padding
-            - Responsive spacing
-            - Smaller gaps on mobile
-            =================================================== */}
+        {/* HERO SECTION */}
 
         <section className="relative border-border/60">
 
-          {/* -------------------------------------------------
-              Background Glow
-              -------------------------------------------------
-              pointer-events-none ensures these decorative
-              elements never block clicks/touches.
-              ------------------------------------------------- */}
+          {/*  Background Glow */}
 
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
 
@@ -110,9 +91,7 @@ export default function LearnPage() {
             />
           </div>
 
-          {/* =================================================
-              HERO CONTENT
-              ================================================= */}
+          {/* HERO CONTENT */}
 
           <div
             className="
@@ -131,9 +110,7 @@ export default function LearnPage() {
             "
           >
 
-            {/* =================================================
-                BADGE
-                ================================================= */}
+            {/* BADGE */}
 
             <div className="flex justify-center">
 
@@ -165,9 +142,7 @@ export default function LearnPage() {
               </div>
             </div>
 
-            {/* =================================================
-                HERO HEADING
-                ================================================= */}
+            {/* HERO HEADING */}
 
             <div
               className="
@@ -213,9 +188,7 @@ export default function LearnPage() {
               </p>
             </div>
 
-            {/* =================================================
-                SEARCH
-                ================================================= */}
+            {/* SEARCH */}
 
             <div
               className="
@@ -228,9 +201,7 @@ export default function LearnPage() {
               <SearchTopics />
             </div>
 
-            {/* =================================================
-                QUICK LINKS
-                ================================================= */}
+            {/* QUICK LINKS */}
 
             <div
               className="
@@ -314,9 +285,7 @@ export default function LearnPage() {
               </Link>
             </div>
 
-            {/* =================================================
-                STATISTICS
-                ================================================= */}
+            {/* STATISTICS */}
 
             <div
               className="
@@ -437,15 +406,11 @@ export default function LearnPage() {
           </div>
         </section>
 
-        {/* =====================================================
-            RECENTLY VIEWED
-            ===================================================== */}
+        {/* RECENTLY VIEWED */}
 
-        <RecentlyViewed />
+        {/* <RecentlyViewed /> */}
 
-        {/* =====================================================
-            TECHNOLOGY LIBRARY
-            ===================================================== */}
+        {/* TECHNOLOGY LIBRARY */}
 
         <section
           id="technologies"
@@ -461,9 +426,7 @@ export default function LearnPage() {
           "
         >
 
-          {/* =================================================
-              SECTION HEADER
-              ================================================= */}
+          {/* SECTION HEADER */}
 
           <div
             className="
@@ -530,9 +493,7 @@ export default function LearnPage() {
               </p>
             </div>
 
-            {/* =================================================
-                ROADMAP LINK
-                ================================================= */}
+            {/* ROADMAP LINK */}
 
             <Link
               href="/roadmaps"
@@ -560,11 +521,7 @@ export default function LearnPage() {
             </Link>
           </div>
 
-          {/* =================================================
-              TECHNOLOGY CATEGORIES
-              -------------------------------------------------
-              Reduced from space-y-16 to a more compact spacing.
-              ================================================= */}
+          {/* TECHNOLOGY CATEGORIES */}
 
           <div
             className="
@@ -582,9 +539,7 @@ export default function LearnPage() {
         </section>
       </main>
 
-      {/* =====================================================
-          FOOTER
-          ===================================================== */}
+      {/* FOOTER */}
 
       <Footer />
     </>

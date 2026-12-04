@@ -1,13 +1,6 @@
 import TechnologyCard from "./TechnologyCard";
 
-/* =========================================================
-   Technology Type
-   ---------------------------------------------------------
-   Each technology contains:
-   - name
-   - slug
-   - description
-   ========================================================= */
+/* Technology Type */
 
 interface Technology {
   name: string;
@@ -15,9 +8,7 @@ interface Technology {
   description: string;
 }
 
-/* =========================================================
-   Category Section Props
-   ========================================================= */
+/* Category Section Props */
 
 interface CategorySectionProps {
   name: string;
@@ -25,14 +16,7 @@ interface CategorySectionProps {
   technologies: Technology[];
 }
 
-/* =========================================================
-   CategorySection
-   ---------------------------------------------------------
-   Displays:
-   1. Category heading
-   2. Category description
-   3. Responsive technology card grid
-   ========================================================= */
+/* CategorySection */
 
 export default function CategorySection({
   name,
@@ -41,11 +25,7 @@ export default function CategorySection({
 }: CategorySectionProps) {
   return (
     <section>
-      {/* ===================================================
-          CATEGORY HEADER
-          ---------------------------------------------------
-          Reduced spacing so categories don't look oversized.
-          =================================================== */}
+      {/* CATEGORY HEADER */}
 
       <div className="mb-4 sm:mb-5">
         <div className="flex items-center gap-2.5">
@@ -89,15 +69,7 @@ export default function CategorySection({
         </p>
       </div>
 
-      {/* ===================================================
-          TECHNOLOGY CARDS
-          ---------------------------------------------------
-          Responsive grid:
-
-          Mobile      → 1 column
-          Small       → 2 columns
-          Large       → 3 columns
-          =================================================== */}
+      {/* TECHNOLOGY CARDS */}
 
       <div
         className="

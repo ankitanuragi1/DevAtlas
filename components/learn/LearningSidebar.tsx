@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, Search, ChevronRight } from "lucide-react";
 
 import { technologyTopics } from "@/data/topics";
 import { getTopicGroups } from "@/data/topicGroups";
 
 import LearningSidebarGroup from "./LearningSidebarGroup";
+import TechnologyIcon from "@/components/common/TechnologyIcon";
 
 interface LearningSidebarProps {
   technology: string;
@@ -79,6 +80,36 @@ export default function LearningSidebar({
       );
   }, [groups, topics, search]);
 
+
+  const activeTopic = topics.find(
+    (topic) =>
+      pathname === `/learn/${slug}/${topic.slug}`
+  );
+
+  const activeSubtopic = groups
+    .flatMap((group) => group.subgroups ?? [])
+    .flatMap((subgroup) => subgroup.items)
+    .find(
+      (item) =>
+        pathname === `/learn/${slug}/${item.slug}`
+    );
+
+  const activeGroup = groups.find(
+    (group) =>
+      (activeTopic && group.slugs.includes(activeTopic.slug)) ||
+      group.subgroups?.some((subgroup) =>
+        subgroup.items.some(
+          (item) =>
+            pathname === `/learn/${slug}/${item.slug}`
+        )
+      )
+  );
+
+  const currentTopicTitle =
+    activeTopic?.title ??
+    activeSubtopic?.title ??
+    technology;
+
   /*
    * Convert topic slugs into actual topic objects
    */
@@ -126,22 +157,50 @@ export default function LearningSidebar({
   return (
     <>
       {/* Mobile menu button */}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
+      {/* Mobile breadcrumb navigation */}
+      <div
         className="
-          fixed left-4 top-20 z-40
-          flex h-10 w-10 items-center justify-center
-          rounded-lg border border-border
-          bg-background/95
-          shadow-sm
-          backdrop-blur
-          lg:hidden
-        "
-        aria-label="Open learning menu"
+    fixed left-4 top-[55px] z-40
+    flex h-12 items-center gap-3
+    border-b border-border
+    bg-background/95
+    px-4
+    backdrop-blur
+    lg:hidden
+  "
       >
-        <Menu className="h-5 w-5" />
-      </button>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="
+      flex h-8 w-8 shrink-0
+      items-center justify-center
+      rounded-md
+      text-muted-foreground
+      hover:bg-muted
+      hover:text-foreground
+    "
+          aria-label="Open learning menu"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+
+        <div className="flex min-w-0 items-center gap-2 overflow-hidden text-sm">
+          {activeGroup ? (
+            <>
+              <span className="shrink-0 truncate text-muted-foreground">
+                {activeGroup.title}
+              </span>
+
+              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            </>
+          ) : null}
+
+          <span className="truncate font-medium text-foreground">
+            {currentTopicTitle}
+          </span>
+        </div>
+      </div>
 
       {/* Mobile overlay */}
       {open && (
@@ -172,10 +231,9 @@ export default function LearningSidebar({
           lg:w-60
           lg:translate-x-0
 
-          ${
-            open
-              ? "translate-x-0"
-              : "-translate-x-full"
+          ${open
+            ? "translate-x-0"
+            : "-translate-x-full"
           }
         `}
       >
@@ -186,18 +244,15 @@ export default function LearningSidebar({
               href={`/learn/${slug}`}
               className="flex min-w-0 items-center gap-3"
             >
-              <div
+              <TechnologyIcon
+                technology={slug}
+                name={technology}
                 className="
-                  flex h-8 w-8 shrink-0
-                  items-center justify-center
-                  rounded-lg
-                  bg-emerald-500/10
-                  text-sm font-bold
-                  text-emerald-500
-                "
-              >
-                {technology.charAt(0)}
-              </div>
+    h-8 w-8 shrink-0
+    rounded-lg
+    bg-emerald-500/10
+  "
+              />
 
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-semibold">

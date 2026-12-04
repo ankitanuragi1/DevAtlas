@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Bookmark } from "lucide-react";
@@ -17,16 +18,14 @@ export default function BookmarkButton({
   const storageKey = `devatlas-bookmark-${technology}-${topic}`;
 
   useEffect(() => {
-    const saved = localStorage.getItem(storageKey);
-    setBookmarked(saved === "true");
+    setBookmarked(localStorage.getItem(storageKey) === "true");
   }, [storageKey]);
 
   function toggleBookmark() {
-    const newValue = !bookmarked;
+    const next = !bookmarked;
+    setBookmarked(next);
 
-    setBookmarked(newValue);
-
-    if (newValue) {
+    if (next) {
       localStorage.setItem(storageKey, "true");
     } else {
       localStorage.removeItem(storageKey);
@@ -37,23 +36,19 @@ export default function BookmarkButton({
     <button
       type="button"
       onClick={toggleBookmark}
-      className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition ${
+      aria-label={bookmarked ? "Remove bookmark" : "Bookmark this topic"}
+      title={bookmarked ? "Remove bookmark" : "Bookmark this topic"}
+      aria-pressed={bookmarked}
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors ${
         bookmarked
           ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-500"
-          : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+          : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
       }`}
-      aria-label={
-        bookmarked
-          ? "Remove bookmark"
-          : "Bookmark this topic"
-      }
     >
       <Bookmark
         className="h-4 w-4"
         fill={bookmarked ? "currentColor" : "none"}
       />
-
-      {bookmarked ? "Bookmarked" : "Bookmark"}
     </button>
   );
 }

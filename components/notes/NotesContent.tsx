@@ -1,10 +1,12 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import CodeBlock from "./CodeBlock";
 import TableOfContents from "./TableOfContents";
 import Callout from "./Callout";
 import BookmarkButton from "./BookmarkButton";
 import CompleteTopicButton from "./CompleteTopicButton";
 import { highlightCode } from "@/lib/highlight";
+import MermaidDiagram from "./MermaidDiagram";
 
 interface NotesContentProps {
   content: string;
@@ -45,10 +47,10 @@ function extractHeadings(content: string) {
       };
     })
     .filter(Boolean) as {
-    id: string;
-    title: string;
-    level: number;
-  }[];
+      id: string;
+      title: string;
+      level: number;
+    }[];
 }
 
 export default async function NotesContent({
@@ -66,7 +68,7 @@ export default async function NotesContent({
     }: {
       children: React.ReactNode;
     }) => (
-      <h1 className="text-4xl font-bold tracking-[-0.035em] text-foreground sm:text-5xl">
+      <h1 className="mt-8 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
         {children}
       </h1>
     ),
@@ -78,7 +80,7 @@ export default async function NotesContent({
     }) => (
       <h2
         id={createId(children)}
-        className="mt-16 scroll-mt-24 border-b border-border/60 pb-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+        className="mt-10 scroll-mt-24 border-b border-border/60 pb-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
       >
         {children}
       </h2>
@@ -91,7 +93,7 @@ export default async function NotesContent({
     }) => (
       <h3
         id={createId(children)}
-        className="mt-10 scroll-mt-24 text-xl font-semibold tracking-tight text-foreground"
+        className="mt-7 scroll-mt-24 text-lg font-semibold tracking-tight text-foreground"
       >
         {children}
       </h3>
@@ -102,7 +104,7 @@ export default async function NotesContent({
     }: {
       children: React.ReactNode;
     }) => (
-      <p className="mt-5 text-[16px] leading-8 text-muted-foreground sm:text-[17px]">
+      <p className="mt-3 text-[15px] leading-7 text-muted-foreground sm:text-base">
         {children}
       </p>
     ),
@@ -112,7 +114,7 @@ export default async function NotesContent({
     }: {
       children: React.ReactNode;
     }) => (
-      <div className="my-8 overflow-x-auto rounded-xl border border-border/70">
+      <div className="my-6 overflow-x-auto rounded-lg border border-border/70">
         <table className="w-full border-collapse text-sm">
           {children}
         </table>
@@ -170,7 +172,7 @@ export default async function NotesContent({
     }: {
       children: React.ReactNode;
     }) => (
-      <ul className="mt-5 list-disc space-y-2 pl-6 text-muted-foreground">
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
         {children}
       </ul>
     ),
@@ -180,7 +182,7 @@ export default async function NotesContent({
     }: {
       children: React.ReactNode;
     }) => (
-      <ol className="mt-5 list-decimal space-y-2 pl-6 text-muted-foreground">
+      <ol className="mt-3 list-decimal space-y-1 pl-5 text-muted-foreground">
         {children}
       </ol>
     ),
@@ -190,7 +192,7 @@ export default async function NotesContent({
     }: {
       children: React.ReactNode;
     }) => (
-      <li className="pl-1 leading-8">
+      <li className="pl-1 leading-7">
         {children}
       </li>
     ),
@@ -200,7 +202,7 @@ export default async function NotesContent({
     }: {
       children: React.ReactNode;
     }) => (
-      <blockquote className="my-8 rounded-r-xl border-l-4 border-emerald-500 bg-emerald-500/5 px-5 py-4 italic text-muted-foreground">
+      <blockquote className="my-6 rounded-r-lg border-l-4 border-emerald-500 bg-emerald-500/5 px-4 py-3 italic text-muted-foreground">
         {children}
       </blockquote>
     ),
@@ -272,6 +274,9 @@ export default async function NotesContent({
       const language = getLanguage(
         child.props.className
       );
+      if (language === "mermaid") {
+        return <MermaidDiagram chart={code} />;
+      }
 
       const highlightedCode = await highlightCode(
         code.replace(/\n$/, ""),
@@ -287,7 +292,22 @@ export default async function NotesContent({
     },
 
     hr: () => (
-      <hr className="my-12 border-border/60" />
+      <hr className="my-8 border-border/60" />
+    ),
+
+    img: ({
+      src,
+      alt,
+    }: {
+      src?: string;
+      alt?: string;
+    }) => (
+      <img
+        src={src}
+        alt={alt ?? ""}
+        loading="lazy"
+        className="my-6 h-auto w-full rounded-xl border border-border/70 object-contain"
+      />
     ),
   };
 
@@ -302,46 +322,55 @@ export default async function NotesContent({
 
   return (
     <article className="min-w-0">
-      <div className="mx-auto max-w-4xl px-6 py-10 sm:py-12 lg:px-10 lg:py-14">
+      <div className="mx-auto max-w-4xl px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+
+
+        {/* Topic Actions */}
+        <div className="mb-5 flex items-center gap-2">
+          <BookmarkButton
+            technology={technology}
+            topic={topic}
+          />
+
+          <CompleteTopicButton
+            technology={technology}
+            topic={topic}
+          />
+        </div>
 
         {/* Topic header */}
-        <header className="mb-12 border-b border-border/60 pb-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <header className="mb-7 border-b border-border/60 pb-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-500">
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {technology}
               </div>
 
-              <h1 className="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
+              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 {topicTitle}
               </h1>
 
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Learn the fundamentals, concepts, and practical
                 details you need to understand {topicTitle}.
               </p>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
-              <BookmarkButton
-                technology={technology}
-                topic={topic}
-              />
-
-              <CompleteTopicButton
-                technology={technology}
-                topic={topic}
-              />
-            </div>
           </div>
         </header>
+
 
         {/* MDX content */}
         <div className="min-w-0">
           <MDXRemote
             source={content}
             components={components}
+            options={{
+              mdxOptions: {
+                remarkPlugins: [remarkGfm],
+              },
+            }}
           />
         </div>
       </div>

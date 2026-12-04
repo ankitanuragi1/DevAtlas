@@ -14,6 +14,7 @@ import {
 
 const roadmaps = [
     {
+        slug: "frontend-developer",
         title: "Frontend Developer",
         description:
             "Master HTML, CSS, JavaScript, React and modern frontend development.",
@@ -22,6 +23,7 @@ const roadmaps = [
         topics: "12 stages",
     },
     {
+        slug: "full-stack-developer",
         title: "Full Stack Developer",
         description:
             "Build complete applications from frontend interfaces to backend APIs and databases.",
@@ -30,6 +32,7 @@ const roadmaps = [
         topics: "18 stages",
     },
     {
+        slug: "backend-developer",
         title: "Backend Developer",
         description:
             "Learn servers, APIs, authentication, databases and scalable backend systems.",
@@ -38,6 +41,7 @@ const roadmaps = [
         topics: "14 stages",
     },
     {
+        slug: "javascript-developer",
         title: "JavaScript Developer",
         description:
             "Go from JavaScript fundamentals to advanced concepts and real-world development.",
@@ -46,6 +50,7 @@ const roadmaps = [
         topics: "15 stages",
     },
     {
+        slug: "database-developer",
         title: "Database Developer",
         description:
             "Understand SQL, NoSQL, data modeling, queries and database architecture.",
@@ -54,6 +59,7 @@ const roadmaps = [
         topics: "10 stages",
     },
     {
+        slug: "mobile-developer",
         title: "Mobile Developer",
         description:
             "Explore the fundamentals required to build modern mobile applications.",
@@ -104,8 +110,8 @@ export default function RoadmapsPage() {
 
                             return (
                                 <Link
-                                    key={roadmap.title}
-                                    href="#"
+                                    key={roadmap.slug}
+                                    href={`/roadmaps/${roadmap.slug}`}
                                     className="group relative overflow-hidden rounded-2xl border border-border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-500/5"
                                 >
                                     {/* Glow */}

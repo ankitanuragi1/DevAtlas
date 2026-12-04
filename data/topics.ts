@@ -393,6 +393,37 @@ export const technologyTopics: Record<string, Topic[]> = {
     },
   ],
 
+  nextjs: [
+    {
+      slug: "introduction",
+      title: "Introduction",
+      description: "Understand Node.js and server-side JavaScript.",
+      level: "Beginner",
+      duration: "15 min",
+    },
+    {
+      slug: "Installation & Environment Setup",
+      title: "Installation & Environment Setup",
+      description: "Learn how to set up your development environment for Next.js.",
+      level: "Beginner",
+      duration: "20 min",
+    },
+    {
+      slug: "Next.js Project Structure",
+      title: "Next.js Project Structure",
+      description: "Learn about the structure of a Next.js application.",
+      level: "Beginner",
+      duration: "20 min",
+    },
+    {
+      slug: "File-based Routing",
+      title: "File-based Routing",
+      description: "Learn how to create routes in Next.js using the file system.",
+      level: "Beginner",
+      duration: "20 min",
+    },
+  ],
+
   nodejs: [
     {
       slug: "introduction",

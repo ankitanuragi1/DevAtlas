@@ -5,8 +5,7 @@ export default function Logo() {
   return (
     <>
       <Link href="/" className="text-2xl font-bold tracking-tight">
-        {/* <span className="text-white">Dev</span>
-          <span className="text-emerald-500">Atlas</span> */}
+      
 
         {/* Light mode */}
         <Image

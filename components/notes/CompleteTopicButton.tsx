@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Check } from "lucide-react";
@@ -22,7 +23,6 @@ export default function CompleteTopicButton({
 
   function toggleCompleted() {
     const next = !completed;
-
     setCompleted(next);
 
     if (next) {
@@ -30,6 +30,7 @@ export default function CompleteTopicButton({
     } else {
       localStorage.removeItem(key);
     }
+
     window.dispatchEvent(new Event("progress-updated"));
   }
 
@@ -37,15 +38,15 @@ export default function CompleteTopicButton({
     <button
       type="button"
       onClick={toggleCompleted}
-      className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition ${
+      aria-pressed={completed}
+      className={`inline-flex h-10 items-center justify-center gap-2 rounded-lg border px-3 sm:px-4 text-xs font-medium transition-colors sm:text-sm ${
         completed
-          ? "border-emerald-500 bg-emerald-500 text-black"
-          : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+          ? "border-emerald-500 bg-emerald-500 text-white"
+          : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
       }`}
     >
-      <Check className="h-4 w-4" />
-
-      {completed ? "Completed" : "Mark as Complete"}
+      <Check className="h-4 w-4 shrink-0" />
+      <span>{completed ? "Completed" : "Mark as Complete"}</span>
     </button>
   );
 }

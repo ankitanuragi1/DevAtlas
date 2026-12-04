@@ -1,0 +1,986 @@
+
+# 1. What is Next.js?
+
+**Next.js** is a React-based **full-stack web framework** used to build modern, fast, scalable web applications.
+
+It is built on top of **React** and provides features that React itself does not provide out of the box.
+
+### React
+
+React mainly helps you build the **UI**.
+
+```
+React
+  ↓
+UI / Components
+```
+
+### Next.js
+
+Next.js provides a complete application structure:
+
+```
+Next.js
+   │
+   ├── React UI
+   ├── Routing
+   ├── Server Rendering
+   ├── Data Fetching
+   ├── API / Backend capabilities
+   ├── Caching
+   ├── Optimization
+   ├── Authentication integration
+   └── Deployment support
+```
+
+### Simple Definition
+
+> **Next.js is a React framework for building full-stack, production-ready web applications.**
+> 
+
+---
+
+# 2. History of Next.js
+
+Next.js was created by **Vercel** (originally ZEIT).
+
+The project was introduced in **2016**.
+
+The main goal was to make React applications easier to build with features such as:
+
+- Server-side rendering
+- Routing
+- Code splitting
+- Production optimization
+
+### Simplified Evolution
+
+```
+2013
+ │
+ └── React introduced
+       ↓
+2016
+ │
+ └── Next.js introduced
+       ↓
+Pages Router
+       ↓
+Server-Side Rendering
+       ↓
+Static Generation
+       ↓
+More performance features
+       ↓
+React Server Components
+       ↓
+App Router
+       ↓
+Modern Next.js
+```
+
+Next.js has evolved from primarily being a React rendering framework into a **full-stack React framework**.
+
+---
+
+# 3. Why Next.js?
+
+You can build applications with React alone, but many important things have to be added separately.
+
+For example:
+
+```
+React
+ │
+ ├── React Router → Routing
+ ├── Axios/Fetch → Data fetching
+ ├── Other libraries → Various features
+ └── Your own architecture
+```
+
+Next.js provides many of these capabilities within one framework.
+
+```
+Next.js
+ │
+ ├── Routing
+ ├── Rendering
+ ├── Data fetching
+ ├── Caching
+ ├── Server Components
+ ├── Image optimization
+ ├── Font optimization
+ ├── API/Server features
+ └── Deployment tooling
+```
+
+### Major advantages
+
+#### 1. File-based routing
+
+You create files/folders and Next.js creates routes.
+
+```
+app/
+ ├── page.tsx
+ ├── about/
+ │    └── page.tsx
+ └── contact/
+      └── page.tsx
+```
+
+Routes:
+
+```
+/
+/about
+/contact
+```
+
+---
+
+#### 2. Server Rendering
+
+Next.js supports different rendering approaches, including:
+
+- Static rendering
+- Dynamic rendering
+- Server-side rendering
+- Client-side rendering
+
+---
+
+#### 3. Server Components
+
+With the App Router, components are **Server Components by default** unless you opt into client-side behavior.
+
+```tsx
+export default function Page() {
+  return <h1>Hello Next.js</h1>;
+}
+```
+
+---
+
+#### 4. Performance Optimization
+
+Next.js provides built-in optimizations for things such as:
+
+- Images
+- Fonts
+- JavaScript bundles
+- Rendering
+- Caching
+
+---
+
+#### 5. Full-stack development
+
+You can build both:
+
+```
+Frontend
+   +
+Backend/server functionality
+```
+
+within one Next.js application.
+
+---
+
+# 4. React vs Next.js
+
+This is one of the most important concepts.
+
+| React | Next.js |
+| --- | --- |
+| UI library | React framework |
+| Mainly frontend | Full-stack capable |
+| Routing needs additional solution | Built-in routing |
+| Rendering mainly client-oriented by default | Multiple rendering strategies |
+| Less opinionated | More structured |
+| You choose architecture | Framework provides conventions |
+| Server features require additional setup | Server functionality is integrated |
+| Optimization often requires additional tools | Many optimizations built in |
+
+### React
+
+```
+React
+ ↓
+Build UI
+ ↓
+Add libraries yourself
+```
+
+### Next.js
+
+```
+Next.js
+ ↓
+React
+ ↓
+Routing
+ ↓
+Rendering
+ ↓
+Server features
+ ↓
+Optimization
+ ↓
+Caching
+```
+
+### Important
+
+Next.js **does not replace React**.
+
+Instead:
+
+> **Next.js uses React as its UI layer and adds framework-level features around it.**
+> 
+
+---
+
+# 5. SPA vs MPA
+
+## SPA — Single Page Application
+
+SPA means:
+
+> The application primarily loads one web document and updates the UI dynamically as the user navigates.
+> 
+
+Example:
+
+```
+Browser
+   ↓
+Load application
+   ↓
+JavaScript
+   ↓
+React
+   ↓
+Update UI
+```
+
+Typical characteristics:
+
+- Client-side navigation
+- JavaScript-driven UI updates
+- Usually no full page reload between routes
+
+React applications are commonly built as SPAs.
+
+---
+
+## MPA — Multi-Page Application
+
+MPA means:
+
+> Different pages are requested from the server as separate documents.
+> 
+
+Example:
+
+```
+Request /home
+      ↓
+Server
+      ↓
+HTML
+
+Request /about
+      ↓
+Server
+      ↓
+HTML
+```
+
+Each navigation can involve a new document request.
+
+---
+
+## SPA vs MPA
+
+| SPA | MPA |
+| --- | --- |
+| One application shell | Multiple documents |
+| Client-side navigation | Server-driven page navigation |
+| Usually smoother navigation | Full document navigation is common |
+| JavaScript-heavy | Can rely more heavily on server HTML |
+| React commonly used | Traditional server frameworks commonly used |
+
+### Important
+
+Modern Next.js doesn't fit neatly into only **SPA or MPA**.
+
+It supports different rendering and navigation approaches depending on how you build your application.
+
+---
+
+# 6. Framework vs Library
+
+This is an important interview concept.
+
+## Library
+
+A library gives you tools that **you call**.
+
+Example:
+
+```
+Your application
+      ↓
+calls React
+      ↓
+React renders UI
+```
+
+You control the overall application structure.
+
+### React
+
+React is generally described as a **library for building user interfaces**.
+
+---
+
+## Framework
+
+A framework provides a larger structure for building an application.
+
+```
+Framework
+   ↓
+Your code
+   ↓
+Framework controls application lifecycle
+```
+
+The framework usually decides or provides conventions for:
+
+- Routing
+- Rendering
+- Application structure
+- Build process
+- Server functionality
+- Optimization
+
+### Next.js
+
+Next.js is a **framework built around React**.
+
+### Easy analogy
+
+```
+Library:
+You choose the tools.
+
+Framework:
+The framework gives you the building structure.
+```
+
+---
+
+# 7. Full-Stack Framework
+
+A full-stack framework allows you to build both the frontend and server-side parts of an application.
+
+```
+                Next.js
+                   │
+        ┌──────────┴──────────┐
+        ↓                     ↓
+    Frontend                Server
+        │                     │
+     React UI          Server Components
+     CSS                Route Handlers
+     Forms              Data fetching
+     Navigation         Database access
+```
+
+For example, a Next.js application can contain:
+
+```
+app/
+ ├── page.tsx
+ ├── dashboard/
+ │    └── page.tsx
+ └── api/
+      └── users/
+           └── route.ts
+```
+
+The application can therefore contain both UI and server-side functionality.
+
+### Important
+
+"Full-stack" does **not** mean Next.js automatically gives you a database.
+
+You can connect Next.js to databases such as:
+
+```
+PostgreSQL
+MySQL
+MongoDB
+SQLite
+```
+
+using appropriate drivers/ORMs.
+
+---
+
+# 8. Features of Next.js
+
+Important Next.js features include:
+
+### 1. File-Based Routing
+
+```
+app/about/page.tsx
+```
+
+becomes:
+
+```
+/about
+```
+
+---
+
+### 2. Server Components
+
+App Router uses Server Components by default.
+
+---
+
+### 3. Client Components
+
+When you need browser-side interactivity:
+
+```tsx
+"use client";
+```
+
+This allows things such as:
+
+- `useState`
+- `useEffect`
+- Browser APIs
+- Event handlers
+
+---
+
+### 4. Multiple Rendering Strategies
+
+Next.js supports:
+
+```
+Static Rendering
+Dynamic Rendering
+Client-side Rendering
+Server-side Rendering
+```
+
+---
+
+### 5. Data Fetching
+
+You can fetch data from:
+
+```
+APIs
+Databases
+External services
+Files
+```
+
+---
+
+### 6. Caching
+
+Next.js provides caching mechanisms for:
+
+- Data
+- Routes
+- Client navigation
+
+You studied these in **Phase 24 — Caching**.
+
+---
+
+### 7. Image Optimization
+
+Next.js provides:
+
+```tsx
+import Image from "next/image";
+```
+
+for optimized image handling.
+
+---
+
+### 8. Font Optimization
+
+Next.js provides:
+
+```tsx
+import { Inter } from "next/font/google";
+```
+
+---
+
+### 9. Route Handlers
+
+You can create server endpoints.
+
+```
+app/api/users/route.ts
+```
+
+---
+
+### 10. Middleware / Proxy capabilities
+
+Next.js provides request interception capabilities for tasks such as:
+
+- Authentication flows
+- Redirects
+- Request processing
+- Access control
+
+---
+
+### 11. SEO Support
+
+Next.js provides APIs for managing:
+
+- Metadata
+- Titles
+- Descriptions
+- Open Graph metadata
+- Robots information
+- Sitemaps
+
+---
+
+# PHASE - 1.2 — Evolution of Next.js
+
+Now let's understand how Next.js evolved.
+
+---
+
+# 9. Pages Router
+
+The **Pages Router** was the traditional routing system in Next.js.
+
+It uses the:
+
+```
+pages/
+```
+
+directory.
+
+Example:
+
+```
+pages/
+ ├── index.tsx
+ ├── about.tsx
+ ├── contact.tsx
+ └── products/
+      └── index.tsx
+```
+
+Routes:
+
+```
+pages/index.tsx
+       ↓
+      /
+
+pages/about.tsx
+       ↓
+     /about
+
+pages/contact.tsx
+       ↓
+     /contact
+
+pages/products/index.tsx
+       ↓
+   /products
+```
+
+---
+
+## Pages Router Data Fetching
+
+Pages Router commonly used APIs such as:
+
+```tsx
+getStaticProps()
+```
+
+```tsx
+getServerSideProps()
+```
+
+```tsx
+getStaticPaths()
+```
+
+Example:
+
+```tsx
+export async function getServerSideProps() {
+  const data = await fetchData();
+
+  return {
+    props: {
+      data,
+    },
+  };
+}
+```
+
+---
+
+# 10. App Router
+
+The **App Router** is the modern routing architecture introduced with Next.js 13.
+
+It uses:
+
+```
+app/
+```
+
+instead of:
+
+```
+pages/
+```
+
+Example:
+
+```
+app/
+ ├── page.tsx
+ ├── about/
+ │    └── page.tsx
+ ├── contact/
+ │    └── page.tsx
+ └── dashboard/
+      └── page.tsx
+```
+
+Routes:
+
+```
+/
+/about
+/contact
+/dashboard
+```
+
+---
+
+# 11. Why App Router?
+
+The App Router was designed around newer React capabilities.
+
+The major concepts include:
+
+### React Server Components
+
+Components can execute on the server by default.
+
+---
+
+### Nested Layouts
+
+You can create layouts that persist across navigation.
+
+```
+app/
+ ├── layout.tsx
+ ├── page.tsx
+ └── dashboard/
+      ├── layout.tsx
+      └── page.tsx
+```
+
+Conceptually:
+
+```
+Root Layout
+     │
+     ├── Home
+     │
+     └── Dashboard Layout
+              │
+              ├── Dashboard
+              └── Settings
+```
+
+---
+
+### Streaming
+
+The server can progressively send UI to the browser instead of waiting for everything to finish before displaying anything.
+
+---
+
+### Suspense
+
+React's `Suspense` can be used for loading states and streaming.
+
+---
+
+### Server-first architecture
+
+The App Router encourages keeping work on the server when client-side JavaScript isn't necessary.
+
+This can reduce unnecessary JavaScript sent to the browser.
+
+---
+
+# 12. Pages Router vs App Router
+
+| Pages Router | App Router |
+| --- | --- |
+| `pages/` | `app/` |
+| Older architecture | Modern architecture |
+| `getServerSideProps` | Server Components/data fetching |
+| `getStaticProps` | Modern caching/rendering APIs |
+| `_app.tsx` | `layout.tsx` |
+| `_document.tsx` | Root layout handles document structure |
+| Traditional React model | React Server Components model |
+| Still supported | Recommended for new applications |
+
+### Important
+
+Pages Router is **not obsolete**.
+
+Existing projects may still use it, and Next.js continues to support it.
+
+For learning modern Next.js, however, you should focus primarily on the **App Router**.
+
+---
+
+# 13. Next.js Versions
+
+You don't need to memorize every Next.js version.
+
+Instead, understand the major evolution.
+
+```
+Next.js
+   │
+   ├── Early versions
+   │      ↓
+   │   React + SSR
+   │
+   ├── Pages Router era
+   │      ↓
+   │   pages/
+   │
+   ├── Next.js 13
+   │      ↓
+   │   App Router introduced
+   │
+   ├── Next.js 14
+   │      ↓
+   │   App Router matured
+   │
+   ├── Next.js 15
+   │      ↓
+   │   Continued React/Next.js evolution
+   │
+   └── Current Next.js
+          ↓
+      Modern App Router
+```
+
+The important thing for learning is:
+
+> **Don't memorize version numbers; understand the architectural changes between generations.**
+> 
+
+---
+
+# 14. React Integration
+
+Next.js is built on React.
+
+So your React knowledge directly transfers to Next.js.
+
+You still use:
+
+### Components
+
+```tsx
+function Button() {
+  return <button>Click</button>;
+}
+```
+
+### Props
+
+```tsx
+function User({ name }: { name: string }) {
+  return <h1>{name}</h1>;
+}
+```
+
+### JSX
+
+```tsx
+return <h1>Hello</h1>;
+```
+
+### State
+
+Client Components can use:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      {count}
+    </button>
+  );
+}
+```
+
+### Hooks
+
+You can use React hooks where appropriate.
+
+```
+useState
+useEffect
+useContext
+useReducer
+useMemo
+useCallback
+```
+
+But remember:
+
+> Not every component in the App Router is a Client Component.
+> 
+
+---
+
+# ⭐ The Most Important Concept: Server vs Client
+
+This is the foundation of modern Next.js.
+
+By default:
+
+```
+app/
+ ↓
+Server Component
+```
+
+If you need browser interactivity:
+
+```tsx
+"use client";
+```
+
+then:
+
+```
+Client Component
+```
+
+### Server Component
+
+Good for:
+
+```
+Database access
+Fetching data
+Server-side processing
+Sensitive server logic
+Reducing client JavaScript
+```
+
+### Client Component
+
+Good for:
+
+```
+useState
+useEffect
+Click events
+Browser APIs
+Interactive UI
+```
+
+---
+
+# Complete Phase - 1 Mental Map
+
+```
+                         NEXT.JS
+                            │
+              React-based Full-Stack Framework
+                            │
+        ┌───────────────────┴───────────────────┐
+        │                                       │
+      Basics                                  Evolution
+        │                                       │
+   What is Next.js                         Pages Router
+   History                                 App Router
+   Why Next.js                             Why App Router
+   React vs Next.js                        Next.js Versions
+   SPA vs MPA                              React Integration
+   Framework vs Library
+   Full-Stack Framework
+   Features
+```
+
+### One-line revision
+
+```
+Next.js
+  ↓
+React Framework
+  ↓
+Full-stack applications
+  ↓
+Routing + Rendering + Server features
+  ↓
+Caching + Optimization
+  ↓
+Pages Router → App Router
+  ↓
+Modern React Server Components
+```
+
+## 🎯 What you should remember for interviews
+
+1. **Next.js is a React framework, not a replacement for React.**
+2. **React primarily focuses on UI; Next.js provides an application framework around React.**
+3. **Next.js can be used for full-stack applications.**
+4. **Pages Router uses `pages/`.**
+5. **App Router uses `app/`.**
+6. **App Router was introduced with Next.js 13.**
+7. **App Router is built around modern React features such as Server Components, layouts, streaming, and Suspense.**
+8. **Server Components are the default in the App Router.**
+9. **`"use client"` is used when a component needs client-side features such as state or event handlers.**
+10. **For new Next.js projects, learn the App Router first.**
